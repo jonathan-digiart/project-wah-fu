@@ -12,6 +12,12 @@ export default defineConfig({
         browserName: "chromium",
         launchOptions: {
           chromiumSandbox: true,
+          // Give headless Linux CI an explicit GLES driver without enabling
+          // Chromium's unsafe WebGL fallback or weakening the sandbox.
+          ...(process.env.GITHUB_ACTIONS === "true" &&
+          process.platform === "linux"
+            ? { args: ["--use-gl=angle", "--use-angle=swiftshader"] }
+            : {}),
           ignoreDefaultArgs: [
             "--enable-unsafe-swiftshader",
             "--unsafely-disable-devtools-self-xss-warnings",
