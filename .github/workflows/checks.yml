@@ -14,7 +14,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: "24"
+          # Require the December security fixes, while accepting newer 24.x releases.
+          node-version: ">=24.24.0 <25"
+          check-latest: true
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run check:release
@@ -32,7 +34,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: "24"
+          # Require the December security fixes, while accepting newer 24.x releases.
+          node-version: ">=24.24.0 <25"
+          check-latest: true
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm exec -- playwright install --with-deps chromium webkit
